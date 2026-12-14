@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tidebreaker — Tactics of the Ashen Ford</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div id="app">
+  <header id="banner">
+    <div class="title-block">
+      <h1>TIDEBREAKER</h1>
+      <p class="subtitle">Tactics of the Ashen Ford</p>
+    </div>
+    <div id="objective">
+      <span class="obj-label">OBJECTIVE</span>
+      <span id="objective-text">Rout Captain Vex and her ashborn raiders — defeat all 6 foes before your warband falls.</span>
+    </div>
+    <div id="banner-meta">
+      <div id="round-badge">ROUND 1</div>
+      <div id="phase-badge" class="phase-player">YOUR MOVE</div>
+    </div>
+  </header>
+
+  <main id="layout">
+    <section id="board-wrap">
+      <canvas id="board" width="960" height="720" aria-label="Tactics board"></canvas>
+      <div id="board-overlay" class="hidden"></div>
+      <div id="hint-bar">Click a glowing tile to move &middot; click a foe in red range to strike &middot; <b>1</b> ability &middot; <b>Space</b> wait &middot; <b>H</b> help</div>
+    </section>
+
+    <aside id="panel">
+      <section class="card" id="turn-order-card">
+        <h2>Turn Order <span class="card-note">fastest acts first</span></h2>
+        <div id="turn-order"></div>
+      </section>
+
+      <section class="card" id="unit-card">
+        <h2 id="unit-card-title">Active Unit</h2>
+        <div id="unit-card-body"></div>
+        <div id="action-row">
+          <button id="btn-ability" type="button"></button>
+          <button id="btn-wait" type="button">Wait <span class="key">Space</span></button>
+        </div>
+      </section>
+
+      <section class="card" id="forecast-card">
+        <h2>Combat Forecast</h2>
+        <div id="forecast-body"><p class="muted">Hover a foe in range to preview damage, hit chance and the counterattack.</p></div>
+      </section>
+
+      <section class="card" id="log-card">
+        <h2>Battle Log</h2>
+        <ol id="battle-log"></ol>
+      </section>
+
+      <div id="panel-buttons">
+        <button id="btn-help" type="button">? Help <span class="key">H</span></button>
+        <button id="btn-sound" type="button">Sound: on <span class="key">M</span></button>
+        <button id="btn-restart" type="button">Restart <span class="key">R</span></button>
+      </div>
+    </aside>
+  </main>
+</div>
+
+<div id="help-overlay" class="hidden" role="dialog" aria-label="How to play">
+  <div class="help-sheet">
+    <h2>How to play Tidebreaker</h2>
+    <p>Your five tidewardens and six ashborn raiders act in <b>initiative order</b> (the Turn Order panel, fastest first).
+    On a warden's turn: <b>move</b> across the glowing tiles, then <b>attack</b>, use their <b>ability</b>, or <b>wait</b>.
+    Defenders who survive strike back if you stand inside their range — check the Combat Forecast first.</p>
+    <div class="help-cols">
+      <div>
+        <h3>Terrain changes the plan</h3>
+        <ul>
+          <li><b>Forest</b> — move cost 2, foes hit you 20% less often.</li>
+          <li><b>Ruins</b> — move cost 2, 30% cover. The best ground to hold.</li>
+          <li><b>Hill</b> — move cost 2, +15% hit and +1 range for ranged units.</li>
+          <li><b>Shallows</b> — move cost 3 and you are exposed (−2 defence). Cross at the bridge.</li>
+          <li><b>Ash vent</b> — ending your turn there burns for 3. <b>Shrine</b> — start a turn there to heal 4.</li>
+          <li><b>Peak</b> — impassable; it splits the ford into two lanes.</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Your warband</h3>
+        <ul>
+          <li><b>Vanguard</b> — sword, Cleave hits every adjacent foe.</li>
+          <li><b>Bulwark</b> — Aegis shields herself and neighbours.</li>
+          <li><b>Lancer</b> — reach 2; Skewer pierces the unit behind.</li>
+          <li><b>Ember Archer</b> — range 2–3; Ember Rain splashes a cross.</li>
+          <li><b>Tidecaller</b> — Mend heals an ally at range 3.</li>
+        </ul>
+        <h3>Keys</h3>
+        <p>Arrows/WASD move the cursor, Enter confirms, Tab cycles targets,
+        1 ability, Space wait, Esc cancel, H help, M mute, R restart.</p>
+      </div>
+    </div>
+    <button id="btn-help-close" type="button">Back to the ford</button>
+  </div>
+</div>
+
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
