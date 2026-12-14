@@ -247,6 +247,16 @@ function drawUnit(ctx, state, unit, time) {
   const active = state.activeId === unit.id && !state.over;
   if (active) {
     const pulse = 30 + Math.sin(time / 220) * 3;
+    // Soft expanding halo so the active unit reads at a glance, even on
+    // busy terrain, without hiding the tile underneath it.
+    const haloPhase = (time % 1400) / 1400;
+    ctx.save();
+    ctx.globalAlpha = 0.38 * (1 - haloPhase);
+    ctx.strokeStyle = '#ffe3a1'; ctx.lineWidth = 2.5;
+    ctx.beginPath();
+    ctx.ellipse(cx, cy + 26, pulse + haloPhase * 14, (pulse + haloPhase * 14) / 3, 0, 0, Math.PI * 2);
+    ctx.stroke();
+    ctx.restore();
     ctx.strokeStyle = '#ffc857'; ctx.lineWidth = 4;
     ctx.shadowColor = '#ffc857'; ctx.shadowBlur = 14;
     ctx.beginPath(); ctx.ellipse(cx, cy + 26, pulse, pulse / 3, 0, 0, Math.PI * 2); ctx.stroke();
@@ -528,11 +538,11 @@ export function renderPanels(els, state, ui) {
   } else if (state.phase === 'enemy') {
     els.hintBar.innerHTML = 'The raiders are moving — watch the red ranges and hold your ground.';
   } else if (state.mode === 'move') {
-    els.hintBar.innerHTML = 'Click a <b>teal tile</b> to move (the number is its cost) · or click a foe in <b>red range</b> to strike now.';
+    els.hintBar.innerHTML = 'Click a <b>teal tile</b> to move (the number is its cost) · or click a foe in <b>red range</b> to strike now · <b>WASD / arrows + Enter</b> works too.';
   } else if (state.mode === 'ability') {
-    els.hintBar.innerHTML = 'Click a <b>gold tile</b> to unleash the ability · <b>Esc</b> cancels.';
+    els.hintBar.innerHTML = 'Click a <b>gold tile</b> to unleash the ability · <b>Esc</b> or right-click cancels.';
   } else {
-    els.hintBar.innerHTML = 'Click a foe in <b>red range</b> to strike · <b>1</b> ability · <b>Space</b> wait · <b>H</b> help';
+    els.hintBar.innerHTML = 'Click a foe in <b>red range</b> to strike · <b>Tab</b> cycles foes · <b>1</b> ability · <b>Space</b> wait · <b>H</b> help';
   }
 }
 
